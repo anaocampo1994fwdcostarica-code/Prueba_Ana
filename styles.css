@@ -50,3 +50,15 @@ h1 {
 #formulario-tarea button:hover {
     background-color: #218838;
 }
+#lista-tareas {
+    list-style: none;
+}
+
+#lista-tareas li {
+    background-color: #f9f9f9;
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+    border-radius: 4px;
+    margin-bottom: 8px;
+    color: #555;
+}

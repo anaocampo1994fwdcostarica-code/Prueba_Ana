@@ -79,3 +79,8 @@ formulario.addEventListener('submit', function(e) {
     renderizarTareas();
     inputTarea.value = '';
 });
+// Función para borrar una tarea
+function eliminarTarea(id) {
+    tareas = tareas.filter(tarea => tarea.id !== id);
+    renderizarTareas();
+}

@@ -131,3 +131,28 @@ h1 {
     text-decoration: line-through;
     color: #888;
 }
+/* Estilos para el contenedor de filtros */
+.filtros {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+/* Estilo base para los botones de filtro */
+.btn-filtro {
+    padding: 8px 15px;
+    border: 1px solid #ccc;
+    background-color: white;
+    border-radius: 4px;
+    cursor: pointer;
+    color: #555;
+    font-size: 14px;
+}
+
+/* Estilo para el botón que está seleccionado actualmente */
+.btn-filtro.active {
+    background-color: #007bff;
+    color: white;
+    border-color: #007bff;
+}

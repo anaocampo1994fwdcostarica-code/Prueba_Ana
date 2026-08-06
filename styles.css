@@ -25,3 +25,40 @@ h1 {
     margin-bottom: 20px;
     color: #333;
 }
+#formulario-tarea {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+#input-tarea {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+#formulario-tarea button {
+    padding: 10px 15px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+#formulario-tarea button:hover {
+    background-color: #218838;
+}
+#lista-tareas {
+    list-style: none;
+}
+
+#lista-tareas li {
+    background-color: #f9f9f9;
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+    border-radius: 4px;
+    margin-bottom: 8px;
+    color: #555;
+}

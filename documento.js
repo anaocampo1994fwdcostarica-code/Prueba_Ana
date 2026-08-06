@@ -37,7 +37,14 @@ function marcarCompletada(id) {
 }
 
 // Función para dibujar las tareas en el HTML
-function renderizarTareas() {
+function renderizarTareas(        // Texto de la tarea
+        const spanTexto = document.createElement('span');
+        spanTexto.textContent = tarea.texto;
+        
+        // Si está completada, agregar clase para tacharla
+        if (tarea.completada) {
+            spanTexto.classList.add('tachado');
+        }) {
     listaTareas.innerHTML = ''; // Limpiar lista
     tareas.forEach(tarea => {
         const li = document.createElement('li');

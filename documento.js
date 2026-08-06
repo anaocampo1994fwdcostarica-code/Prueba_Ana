@@ -29,3 +29,13 @@ function agregarTarea(texto) {
     };
     tareas.push(nuevaTarea);
 }
+// Función para dibujar las tareas en el HTML
+function renderizarTareas() {
+    listaTareas.innerHTML = ''; // Limpiar lista antes de redibujar
+
+    tareas.forEach(tarea => {
+        const li = document.createElement('li');
+        li.textContent = tarea.texto;
+        listaTareas.appendChild(li);
+    });
+}

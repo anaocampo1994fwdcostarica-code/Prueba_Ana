@@ -14,3 +14,18 @@ function agregarTarea(texto) {
     };
     tareas.push(nuevaTarea);
 }
+// Función para agregar una nueva tarea al array
+function agregarTarea(texto) {
+    // Validación para no permitir tareas vacías o solo espacios
+    if (!texto.trim()) {
+        alert('Por favor, escribe una tarea válida.');
+        return; // Corta la ejecución si está vacía
+    }
+
+    const nuevaTarea = {
+        id: Date.now(),
+        texto: texto,
+        completada: false
+    };
+    tareas.push(nuevaTarea);
+}

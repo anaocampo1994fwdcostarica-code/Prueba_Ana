@@ -20,7 +20,14 @@ function marcarCompletada(id) {
         }
         return tarea;
     });
-    renderizarTareas(); // Re-dibujar la pantalla
+    renderizarTareas(        // Texto de la tarea
+        const spanTexto = document.createElement('span');
+        spanTexto.textContent = tarea.texto;
+        
+        // Si está completada, agregar clase para tacharla
+        if (tarea.completada) {
+            spanTexto.classList.add('tachado');
+        }); // Re-dibujar la pantalla
 }
     tareas.push({
         id: Date.now(),

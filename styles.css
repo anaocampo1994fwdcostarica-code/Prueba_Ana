@@ -126,3 +126,8 @@ h1 {
     background-color: #dc3545;
     color: white;
 }
+/* Clase para tachar el texto */
+.tachado {
+    text-decoration: line-through;
+    color: #888;
+}

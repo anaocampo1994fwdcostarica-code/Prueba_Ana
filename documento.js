@@ -39,3 +39,13 @@ function renderizarTareas() {
         listaTareas.appendChild(li);
     });
 }
+// Evento submit del formulario
+formulario.addEventListener('submit', function(evento) {
+    evento.preventDefault(); // Evita que la página recargue
+    
+    const textoIngresado = inputTarea.value;
+    agregarTarea(textoIngresado);
+    renderizarTareas();
+    
+    inputTarea.value = ''; // Limpiar el input después de agregar
+});

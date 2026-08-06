@@ -1,5 +1,7 @@
 // Array para guardar las tareas
-let tareas = [let filtroActual = 'todas';];
+// El array 'tareas' es la fuente de verdad de la aplicación
+let tareas = [];
+let filtroActual = 'todas';
 
 // Capturar elementos del DOM
 const formulario = document.getElementById('formulario-tarea');
@@ -8,23 +10,14 @@ const listaTareas = document.getElementById('lista-tareas');
 
 // Función para agregar una nueva tarea al array
 function agregarTarea(texto) {
-    if (!texto.trim()) {
-        alert('Por favor, escribe una tarea válida.');
-        return;
-    }
-    tareas.push({
-        id: Date.now(),
-        texto: texto,
-        completada: false
-    });
+    if (!texto.trim()) { alert('Por favor, escribe una tarea válida.'); return; }
+    tareas.push({ id: Date.now(), texto: texto, completada: false });
 }
 
 // Función para cambiar el estado de la tarea
 function marcarCompletada(id) {
     tareas = tareas.map(tarea => {
-        if (tarea.id === id) {
-            return { ...tarea, completada: !tarea.completada }; 
-        }
+        if (tarea.id === id) { return { ...tarea, completada: !tarea.completada }; }
         return tarea;
     });
     renderizarTareas(); 
@@ -38,37 +31,25 @@ function eliminarTarea(id) {
 
 // Función para dibujar las tareas en el HTML (con filtro)
 function renderizarTareas() {
-    listaTareas.innerHTML = ''; // Limpiar lista
+    listaTareas.innerHTML = ''; 
     
-    // Filtrar las tareas según el estado actual
     let tareasFiltradas = tareas;
-    if (filtroActual === 'pendientes') {
-        tareasFiltradas = tareas.filter(tarea => !tarea.completada);
-    } else if (filtroActual === 'completadas') {
-        tareasFiltradas = tareas.filter(tarea => tarea.completada);
-    }
+    if (filtroActual === 'pendientes') { tareasFiltradas = tareas.filter(tarea => !tarea.completada); }
+    else if (filtroActual === 'completadas') { tareasFiltradas = tareas.filter(tarea => tarea.completada); }
 
-    // Dibujar solo las tareas filtradas
     tareasFiltradas.forEach(tarea => {
         const li = document.createElement('li');
-        
-        // Texto de la tarea
         const spanTexto = document.createElement('span');
         spanTexto.textContent = tarea.texto;
-        
-        if (tarea.completada) {
-            spanTexto.classList.add('tachado');
-        }
+        if (tarea.completada) { spanTexto.classList.add('tachado'); }
         li.appendChild(spanTexto);
 
-        // Botón Completar
         const btnCompletar = document.createElement('button');
         btnCompletar.textContent = 'Completar';
         btnCompletar.className = 'btn-completar';
         btnCompletar.onclick = () => marcarCompletada(tarea.id); 
         li.appendChild(btnCompletar);
 
-        // Botón Eliminar
         const btnEliminar = document.createElement('button');
         btnEliminar.textContent = 'Eliminar';
         btnEliminar.className = 'btn-eliminar';
@@ -78,3 +59,24 @@ function renderizarTareas() {
         listaTareas.appendChild(li);
     });
 }
+
+// Evento submit del formulario
+formulario.addEventListener('submit', function(e) {
+    e.preventDefault();
+    agregarTarea(inputTarea.value);
+    renderizarTareas();
+    inputTarea.value = '';
+});
+
+// Evento para los botones de filtro
+const botonesFiltro = document.querySelectorAll('.btn-filtro');
+botonesFiltro.forEach(boton => {
+    boton.addEventListener('click', function() {
+        botonesFiltro.forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        filtroActual = this.getAttribute('data-filtro');
+        renderizarTareas();
+    });
+});
+
+console.log("Aplicación To-Do cargada correctamente");

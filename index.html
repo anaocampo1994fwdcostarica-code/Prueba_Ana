@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lista de Tareas</title>
+    <title>To-Do App | Laboratorio Git</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -11,22 +11,26 @@
     <div class="contenedor">
         <h1>Mis Tareas</h1>
         
-        <!-- Aquí irá el formulario en el siguiente paso -->
-                 <form id="formulario-tarea">
+        <form id="formulario-tarea">
             <input type="text" id="input-tarea" placeholder="Escribe una nueva tarea...">
-            <button type="submit">Agregar</button>
+            <button type="submit" aria-label="Agregar nueva tarea">Agregar</button>
+        </form>
 
-        <!-- Aquí irá la lista en el siguiente paso -->
-              <ul id="lista-tareas">
-            <!-- Las tareas se inyectarán aquí con JS -->
+        <div class="filtros">
+            <button class="btn-filtro active" data-filtro="todas">Todas</button>
+            <button class="btn-filtro" data-filtro="pendientes">Pendientes</button>
+            <button class="btn-filtro" data-filtro="completadas">Completadas</button>
+        </div>
+
+        <ul id="lista-tareas">
+            <!-- Las tareas se inyectarán aquí -->
         </ul>
-        
     </div>
-    
+
+    <footer class="pie-pagina">
+        <p>Lista de Tareas &copy; 2023 - Laboratorio de Git</p>
+    </footer>
 
     <script src="documento.js"></script>
 </body>
-  <footer class="pie-pagina">
-        <p>Lista de Tareas &copy; 2023 - Laboratorio de Git</p>
-    </footer>
 </html>

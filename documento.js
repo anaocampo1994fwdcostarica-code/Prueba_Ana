@@ -12,6 +12,16 @@ function agregarTarea(texto) {
         alert('Por favor, escribe una tarea válida.');
         return;
     }
+    // Función para cambiar el estado de la tarea
+function marcarCompletada(id) {
+    tareas = tareas.map(tarea => {
+        if (tarea.id === id) {
+            return { ...tarea, completada: !tarea.completada }; // Invierte true a false o viceversa
+        }
+        return tarea;
+    });
+    renderizarTareas(); // Re-dibujar la pantalla
+}
     tareas.push({
         id: Date.now(),
         texto: texto,

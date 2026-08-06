@@ -156,3 +156,12 @@ h1 {
     color: white;
     border-color: #007bff;
 }
+/* Estilos para el pie de página */
+.pie-pagina {
+    text-align: center;
+    margin-top: 30px;
+    padding: 15px;
+    color: #777;
+    font-size: 14px;
+    border-top: 1px solid #eee;
+}

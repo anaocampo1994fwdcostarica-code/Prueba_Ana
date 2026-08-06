@@ -62,3 +62,72 @@ h1 {
     margin-bottom: 8px;
     color: #555;
 }
+/* Estilos para la lista y los botones */
+#lista-tareas li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#lista-tareas li span {
+    flex-grow: 1;
+    margin-right: 10px;
+}
+
+#lista-tareas li button {
+    margin-left: 5px;
+    padding: 5px 10px;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+/* Estilo para el botón Completar */
+.btn-completar {
+    background-color: #ffc107;
+    color: #333;
+}
+
+/* Estilo para el botón Eliminar */
+.btn-eliminar {
+    background-color: #dc3545;
+    color: white;
+}
+/* Estilos para la lista y los botones */
+#lista-tareas li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#lista-tareas li span {
+    flex-grow: 1;
+    margin-right: 10px;
+}
+
+#lista-tareas li button {
+    margin-left: 5px;
+    padding: 5px 10px;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+/* Estilo para el botón Completar */
+.btn-completar {
+    background-color: #ffc107;
+    color: #333;
+}
+
+/* Estilo para el botón Eliminar */
+.btn-eliminar {
+    background-color: #dc3545;
+    color: white;
+}
+/* Clase para tachar el texto */
+.tachado {
+    text-decoration: line-through;
+    color: #888;
+}
